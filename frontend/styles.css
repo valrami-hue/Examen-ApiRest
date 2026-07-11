@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --cream: #FFF8F0;
+    --paper: #FFFFFF;
+    --choco: #4A2E2B;
+    --choco-light: #6B4340;
+    --pink: #FF6FA0;
+    --pink-dark: #E0457E;
+    --mint: #4ECDC4;
+    --mint-dark: #2FA593;
+    --lemon: #FFCB47;
+    --ink: #4A2E2B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+}
+
+h1, h2, h3, h4, h5, .fw-bold {
+    font-family: 'Baloo 2', sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    background-color: var(--choco);
+    min-height: 100vh;
+    color: white;
+    box-shadow: 3px 0 12px rgba(0,0,0,0.15);
+}
+
+.sidebar h5 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.sidebar .text-muted {
+    color: #D8BFB8 !important;
+}
+
+.sidebar hr {
+    border-color: rgba(255,255,255,0.15);
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+    transition: all 0.25s ease;
+    font-weight: 600;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+    background-color: var(--pink);
+    color: white;
+    transform: translateX(4px) scale(1.02);
+    box-shadow: 0 4px 10px rgba(255, 111, 160, 0.4);
+}
+
+/* ===== HERO / ENCABEZADO TIPO CARAMELO ===== */
+.candy-hero {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0 50%);
+    padding: 1.5rem 3rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.candy-hero h1 {
+    font-size: 1.9rem;
+    margin: 0;
+    font-weight: 800;
+}
+
+.candy-hero p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.btn-refrescar {
+    background-color: var(--lemon);
+    border: none;
+    color: var(--choco);
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-refrescar:hover {
+    transform: scale(1.05);
+    background-color: #ffd766;
+    color: var(--choco);
+}
+
+/* ===== CUADRÍCULA DE PRODUCTOS ===== */
+.candy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.5rem;
+    padding: 0.5rem;
+}
+
+.candy-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--choco-light);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.candy-card {
+    background: var(--paper);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(74, 46, 43, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.candy-card:hover {
+    transform: translateY(-6px) rotate(-0.5deg);
+    box-shadow: 0 12px 24px rgba(74, 46, 43, 0.2);
+}
+
+.candy-card-img-wrap {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.candy-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Borde festoneado tipo envoltura de caramelo */
+.candy-card-img-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background-image: radial-gradient(circle at 12px 0, transparent 12px, var(--paper) 13px);
+    background-size: 24px 24px;
+    background-repeat: repeat-x;
+}
+
+.candy-price-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--lemon);
+    color: var(--choco);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.candy-card-body {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.candy-card-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.15rem;
+    margin: 0 0 0.3rem;
+    color: var(--choco);
+}
+
+.candy-card-desc {
+    font-size: 0.85rem;
+    color: #7a6360;
+    margin-bottom: 0.9rem;
+    flex: 1;
+    line-height: 1.35;
+}
+
+.candy-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.badge-stock {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 50px;
+}
+
+.badge-stock.in-stock {
+    background: rgba(78, 205, 196, 0.18);
+    color: var(--mint-dark);
+}
+
+.badge-stock.out-stock {
+    background: rgba(224, 69, 126, 0.15);
+    color: var(--pink-dark);
+}
+
+.candy-card-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.btn-candy {
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-candy:hover {
+    transform: scale(1.15);
+}
+
+.btn-edit {
+    background: var(--lemon);
+    color: var(--choco);
+}
+
+.btn-delete {
+    background: var(--pink);
+    color: white;
+}
+
+/* ===== MODAL ===== */
+.modal-content {
+    border-radius: 18px;
+    overflow: hidden;
+    border: none;
+}
+
+.modal-header-candy {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    border-bottom: none;
+}
+
+.modal-header-candy .modal-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+}
+
+.btn-guardar-candy {
+    background-color: var(--mint);
+    border: none;
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 0.5rem 1.4rem;
+}
+
+.btn-guardar-candy:hover {
+    background-color: var(--mint-dark);
+    color: white;
+}
+
+.btn-cancelar-candy {
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 0.5rem 1.4rem;
+}
+
+/* ===== ALERTA GLOBAL ===== */
+#alertaGlobal {
+    border-radius: 14px;
+    font-weight: 700;
+}
